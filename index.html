@@ -62,46 +62,71 @@
       }
     }
 
-    /* Cat & dog pinned along the page edges (never blocking center content) */
+    /* Fixed Cat (left) & Dog (right) photo frames */
     .edge-pet {
       position: fixed;
-      z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(255, 253, 249, 0.92);
+      top: 50%;
+      z-index: 5;
+      width: 118px;
+      background: var(--card);
+      padding: 7px 7px 10px;
+      border-radius: 16px;
       border: 1px solid var(--line);
-      box-shadow: 0 10px 24px rgba(23, 42, 58, 0.12);
-      font-size: 0.85rem;
-      color: var(--ink);
-      backdrop-filter: blur(6px);
-      pointer-events: none;
+      box-shadow: 0 12px 28px rgba(23, 42, 58, 0.14);
+      text-align: center;
+      transition: transform 0.25s ease;
     }
-    .edge-pet .emoji { font-size: 1.25rem; }
+    .edge-pet:hover {
+      transform: translateY(-50%) scale(1.05) rotate(0deg);
+    }
+    .edge-pet img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+      background: #ece3d8;
+    }
+    .edge-pet .pet-label {
+      margin-top: 6px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 0.82rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
     .edge-cat {
-      left: 12px;
-      top: 36%;
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      transform: rotate(180deg);
+      left: 14px;
+      transform: translateY(-50%) rotate(-3deg);
     }
     .edge-dog {
-      right: 12px;
-      bottom: 18%;
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
+      right: 14px;
+      transform: translateY(-50%) rotate(3deg);
     }
-    @media (max-width: 720px) {
-      .edge-cat, .edge-dog {
-        writing-mode: horizontal-tb;
-        transform: none;
+
+    /* Shrink and tuck them into the bottom corners on small/phone screens */
+    @media (max-width: 1180px) {
+      .edge-pet {
         top: auto;
-        bottom: 10px;
+        bottom: 12px;
+        width: 78px;
+        padding: 5px 5px 6px;
+        border-radius: 12px;
       }
-      .edge-cat { left: 10px; }
-      .edge-dog { right: 10px; left: auto; }
+      .edge-pet .pet-label {
+        font-size: 0.7rem;
+        margin-top: 3px;
+      }
+      .edge-cat {
+        left: 10px;
+        transform: rotate(-2deg);
+      }
+      .edge-dog {
+        right: 10px;
+        transform: rotate(2deg);
+      }
+      .edge-pet:hover {
+        transform: scale(1.05) rotate(0deg);
+      }
     }
 
     .wrap {
@@ -109,7 +134,7 @@
       z-index: 1;
       max-width: 960px;
       margin: 0 auto;
-      padding: 48px 22px 96px;
+      padding: 48px 22px 110px;
     }
     .badge {
       display: inline-flex;
@@ -219,13 +244,16 @@
     <span class="heart" style="--left: 93%; --size: 27px; --dur: 14.5s; --delay: -6s; --sway: -26px;">♡</span>
   </div>
 
-  <div class="edge-pet edge-cat" aria-hidden="true">
-    <span class="emoji">🐱</span>
-    <span>Cat on patrol</span>
+<!-- Fixed Cat Photo (LEFT) -->
+  <div class="edge-pet edge-cat">
+    <img src="IMG-20261218-WA0012.jpg" alt="Gece hanım" />
+    <div class="pet-label">Gece hanım</div>
   </div>
-  <div class="edge-pet edge-dog" aria-hidden="true">
-    <span class="emoji">🐶</span>
-    <span>Dog on watch</span>
+
+  <!-- Fixed Dog Photo (RIGHT) -->
+  <div class="edge-pet edge-dog">
+    <img src="Screenshot_20261223_003627_Gallery.jpg" alt="Şans nine" />
+    <div class="pet-label">Şans nine</div>
   </div>
 
   <div class="wrap">
@@ -246,55 +274,55 @@
     <section class="gallery">
       <figure class="polaroid">
         <img src="IMG-20240604-WA0010.jpg" alt="Trip memory 1" />
-        <figcaption class="caption">Canlarım — stop 01.</figcaption>
+        <figcaption class="caption">Canlarım </figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20241007-WA0020.jpg" alt="Trip memory 2" />
-        <figcaption class="caption">Bebişimle sargada sargada familiadayız — stop 02.</figcaption>
+        <figcaption class="caption">Bebişimle sargada sargada familiadayız </figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20250101-WA0051.jpg" alt="Trip memory 3" />
-        <figcaption class="caption">öpücüük — stop 03.</figcaption>
+        <figcaption class="caption">öpücüük </figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20250701-WA0012.jpg" alt="Trip memory 4" />
-        <figcaption class="caption">Different place, same lobster — stop 04.</figcaption>
+        <figcaption class="caption">Different place, same lobster </figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20250701-WA0013.jpg" alt="Trip memory 5" />
-        <figcaption class="caption">Different place, same lobster — stop 05.</figcaption>
+        <figcaption class="caption">Different place, same lobster </figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20250921-WA0000.jpg" alt="Trip memory 6" />
-        <figcaption class="caption">Different place, same lobster — stop 06.</figcaption>
+        <figcaption class="caption">bebişimiz </figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20240604-WA0005.jpg" alt="Trip memory 7" />
-        <figcaption class="caption">Different place, same lobster — stop 07.</figcaption>
+        <figcaption class="caption">Different place, same lobster </figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20251230-WA0005.jpg" alt="Trip memory 8" />
-        <figcaption class="caption">Different place, same lobster — stop 08.</figcaption>
+        <figcaption class="caption">Different place, same lobster </figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20240604-WA0024.jpg" alt="Trip memory 9" />
-        <figcaption class="caption">bebişimiz — stop 09.</figcaption>
+        <figcaption class="caption">Different place, same lobster </figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20260815-WA0024.jpg" alt="Trip memory 10" />
-        <figcaption class="caption">Different place, same lobster — stop 10.</figcaption>
+        <figcaption class="caption">Different place, same lobster </figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20240604-WA0043.jpg" alt="Trip memory 11" />
-        <figcaption class="caption">Different place, same lobster — stop 11.</figcaption>
+        <figcaption class="caption">Different place, same lobster </figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20260815-WA0045.jpg" alt="Trip memory 12" />
-        <figcaption class="caption">en secdiklerim, bebişim ve kruvasan — stop 12.</figcaption>
+        <figcaption class="caption">en secdiklerim, bebişim ve kruvasan </figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20261216-WA0002.jpg" alt="Trip memory 13" />
-        <figcaption class="caption">Different place, same lobster — stop 13.</figcaption>
+        <figcaption class="caption">Different place, same lobster </figcaption>
       </figure>
     </section>
 
