@@ -21,17 +21,95 @@
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 15% 10%, rgba(217, 83, 79, 0.12), transparent 42%),
+        radial-gradient(circle at 15% 10%, rgba(217, 83, 79, 0.14), transparent 42%),
         radial-gradient(circle at 88% 20%, rgba(23, 42, 58, 0.08), transparent 45%),
         var(--sand);
       color: var(--ink);
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       line-height: 1.6;
+      overflow-x: hidden;
     }
+
+    /* Floating hearts field around the page */
+    .heart-field {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(217, 83, 79, 0.28);
+      font-size: var(--size, 20px);
+      left: var(--left, 50%);
+      animation: floatHeart var(--dur, 14s) linear var(--delay, 0s) infinite;
+    }
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) translateX(0) rotate(-8deg) scale(0.9);
+        opacity: 0;
+      }
+      12% { opacity: 1; }
+      50% {
+        transform: translateY(-52vh) translateX(var(--sway, 24px)) rotate(10deg) scale(1.05);
+      }
+      88% { opacity: 0.9; }
+      100% {
+        transform: translateY(-112vh) translateX(calc(var(--sway, 24px) * -0.6)) rotate(-6deg) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    /* Cat & dog pinned along the page edges (never blocking center content) */
+    .edge-pet {
+      position: fixed;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(23, 42, 58, 0.12);
+      font-size: 0.85rem;
+      color: var(--ink);
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    .edge-pet .emoji { font-size: 1.25rem; }
+    .edge-cat {
+      left: 12px;
+      top: 36%;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+    }
+    .edge-dog {
+      right: 12px;
+      bottom: 18%;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+    @media (max-width: 720px) {
+      .edge-cat, .edge-dog {
+        writing-mode: horizontal-tb;
+        transform: none;
+        top: auto;
+        bottom: 10px;
+      }
+      .edge-cat { left: 10px; }
+      .edge-dog { right: 10px; left: auto; }
+    }
+
     .wrap {
+      position: relative;
+      z-index: 1;
       max-width: 960px;
       margin: 0 auto;
-      padding: 48px 22px 84px;
+      padding: 48px 22px 96px;
     }
     .badge {
       display: inline-flex;
@@ -52,8 +130,6 @@
       border: 1px solid var(--line);
       border-radius: 28px;
       box-shadow: 0 20px 50px rgba(23, 42, 58, 0.07);
-      position: relative;
-      overflow: hidden;
     }
     h1 {
       font-family: "Fraunces", Georgia, serif;
@@ -130,8 +206,30 @@
   </style>
 </head>
 <body>
+  <div class="heart-field" aria-hidden="true">
+    <span class="heart" style="--left: 4%; --size: 22px; --dur: 12s; --delay: -2s; --sway: 26px;">♥</span>
+    <span class="heart" style="--left: 11%; --size: 30px; --dur: 16s; --delay: -7s; --sway: -28px;">♡</span>
+    <span class="heart" style="--left: 19%; --size: 18px; --dur: 11s; --delay: -4s; --sway: 18px;">♥</span>
+    <span class="heart" style="--left: 28%; --size: 26px; --dur: 15s; --delay: -9s; --sway: -20px;">❤</span>
+    <span class="heart" style="--left: 39%; --size: 16px; --dur: 13s; --delay: -3s; --sway: 22px;">♥</span>
+    <span class="heart" style="--left: 52%; --size: 28px; --dur: 17s; --delay: -11s; --sway: -24px;">♡</span>
+    <span class="heart" style="--left: 64%; --size: 20px; --dur: 12.5s; --delay: -5s; --sway: 30px;">♥</span>
+    <span class="heart" style="--left: 74%; --size: 25px; --dur: 15.5s; --delay: -8s; --sway: -18px;">❤</span>
+    <span class="heart" style="--left: 84%; --size: 19px; --dur: 11.5s; --delay: -1s; --sway: 20px;">♥</span>
+    <span class="heart" style="--left: 93%; --size: 27px; --dur: 14.5s; --delay: -6s; --sway: -26px;">♡</span>
+  </div>
+
+  <div class="edge-pet edge-cat" aria-hidden="true">
+    <span class="emoji">🐱</span>
+    <span>Cat on patrol</span>
+  </div>
+  <div class="edge-pet edge-dog" aria-hidden="true">
+    <span class="emoji">🐶</span>
+    <span>Dog on watch</span>
+  </div>
+
   <div class="wrap">
-    <span class="badge">🦞 Mated for life • Trip Archive</span>
+    <span class="badge">🦞 Mated for life • Different Place, Same Lobster</span>
 
     <header>
       <h1>My favorite place in the world is <em>right next to you.</em></h1>
@@ -142,70 +240,67 @@
 
     <div class="section-head">
       <h2>Snapshots with My Lobster</h2>
-      <span>Swap the filenames to match your <code>photos/</code> folder</span>
+      <span>Different place, same lobster</span>
     </div>
 
     <section class="gallery">
       <figure class="polaroid">
         <img src="IMG-20240604-WA0010.jpg" alt="Trip memory 1" />
-        <figcaption class="caption">Where the trip really started.</figcaption>
+        <figcaption class="caption">Canlarım — stop 01.</figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20240604-WA0020.jpg" alt="Trip memory 2" />
-        <figcaption class="caption">Still my favorite view.</figcaption>
+        <figcaption class="caption">Bebişimle sargada sargada familiadayız — stop 02.</figcaption>
       </figure>
       <figure class="polaroid">
         <img src="IMG-20240604-WA0051.jpg" alt="Trip memory 3" />
-        <figcaption class="caption">Same reef, same lobster.</figcaption>
+        <figcaption class="caption">öpücüük — stop 03.</figcaption>
       </figure>
       <figure class="polaroid">
-        <img src="IMG-20240604-WA0012.jpg" alt="Trip memory 3" />
-        <figcaption class="caption">Same reef, same lobster.</figcaption>
+        <img src="IMG-20240604-WA0012.jpg" alt="Trip memory 4" />
+        <figcaption class="caption">Different place, same lobster — stop 04.</figcaption>
       </figure>
       <figure class="polaroid">
-        <img src="IMG-20240604-WA0013.jpg" alt="Trip memory 3" />
-        <figcaption class="caption">Same reef, same lobster.</figcaption>
+        <img src="IMG-20240604-WA0013.jpg" alt="Trip memory 5" />
+        <figcaption class="caption">Different place, same lobster — stop 05.</figcaption>
       </figure>
       <figure class="polaroid">
-        <img src="IMG-20240604-WA0000.jpg" alt="Trip memory 3" />
-        <figcaption class="caption">Same reef, same lobster.</figcaption>
+        <img src="IMG-20240604-WA0000.jpg" alt="Trip memory 6" />
+        <figcaption class="caption">Different place, same lobster — stop 06.</figcaption>
       </figure>
-        <figure class="polaroid">
-        <img src="IMG-20240604-WA0005.jpg" alt="Trip memory 3" />
-        <figcaption class="caption">Same reef, same lobster.</figcaption>
+      <figure class="polaroid">
+        <img src="IMG-20240604-WA0005.jpg" alt="Trip memory 7" />
+        <figcaption class="caption">Different place, same lobster — stop 07.</figcaption>
       </figure>
-        <figure class="polaroid">
-        <img src="IMG-20240604-WA0006.jpg" alt="Trip memory 3" />
-        <figcaption class="caption">Same reef, same lobster.</figcaption>
+      <figure class="polaroid">
+        <img src="IMG-20240604-WA0006.jpg" alt="Trip memory 8" />
+        <figcaption class="caption">Different place, same lobster — stop 08.</figcaption>
       </figure>
-        <figure class="polaroid">
-        <img src="IMG-20240604-WA0024.jpg" alt="Trip memory 3" />
-        <figcaption class="caption">Same reef, same lobster.</figcaption>
+      <figure class="polaroid">
+        <img src="IMG-20240604-WA0024.jpg" alt="Trip memory 9" />
+        <figcaption class="caption">bebişimiz — stop 09.</figcaption>
       </figure>
-        <figure class="polaroid">
-        <img src="IMG-20240604-WA0041.jpg" alt="Trip memory 3" />
-        <figcaption class="caption">Same reef, same lobster.</figcaption>
+      <figure class="polaroid">
+        <img src="IMG-20240604-WA0041.jpg" alt="Trip memory 10" />
+        <figcaption class="caption">Different place, same lobster — stop 10.</figcaption>
       </figure>
+      <figure class="polaroid">
+        <img src="IMG-20240604-WA0043.jpg" alt="Trip memory 11" />
+        <figcaption class="caption">Different place, same lobster — stop 11.</figcaption>
       </figure>
-        <figure class="polaroid">
-        <img src="IMG-20240604-WA0043.jpg" alt="Trip memory 3" />
-        <figcaption class="caption">Same reef, same lobster.</figcaption>
+      <figure class="polaroid">
+        <img src="IMG-20240604-WA0045.jpg" alt="Trip memory 12" />
+        <figcaption class="caption">en secdiklerim, bebişim ve kruvasan — stop 12.</figcaption>
       </figure>
-      </figure>
-        <figure class="polaroid">
-        <img src="IMG-20240604-WA0045.jpg" alt="Trip memory 3" />
-        <figcaption class="caption">Same reef, same lobster.</figcaption>
-      </figure>
-      </figure>
-        <figure class="polaroid">
-        <img src="IMG-20240604-WA0002.jpg" alt="Trip memory 3" />
-        <figcaption class="caption">Same reef, same lobster.</figcaption>
+      <figure class="polaroid">
+        <img src="IMG-20240604-WA0002.jpg" alt="Trip memory 13" />
+        <figcaption class="caption">Different place, same lobster — stop 13.</figcaption>
       </figure>
     </section>
 
     <section class="note">
       <p>
-        Out of every city to a every shoreline, I’d still choose walking beside you—claws locked, zero regrets.
+        Out of every city to every shoreline, I’d still choose walking beside you—claws locked, zero regrets.
       </p>
       <p class="sign">— Yours, always</p>
     </section>
