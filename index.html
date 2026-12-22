@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Favorite Place — For My Lobster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sand: #fbf5ee;
+      --card: #fffdf9;
+      --ink: #172a3a;
+      --muted: #586c7a;
+      --coral: #d9534f;
+      --coral-soft: #fdeae8;
+      --line: rgba(23, 42, 58, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(217, 83, 79, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(23, 42, 58, 0.08), transparent 45%),
+        var(--sand);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 22px 84px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coral-soft);
+      color: var(--coral);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 83, 79, 0.22);
+    }
+    header {
+      margin-top: 22px;
+      padding: 44px 36px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(23, 42, 58, 0.07);
+      position: relative;
+      overflow: hidden;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.08;
+      margin: 14px 0 16px;
+      letter-spacing: -0.02em;
+    }
+    h1 em {
+      color: var(--coral);
+      font-style: italic;
+    }
+    .lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 0;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 52px 0 20px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.75rem;
+      margin: 0;
+    }
+    .section-head span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+    .polaroid {
+      background: var(--card);
+      padding: 12px 12px 20px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 28px rgba(23, 42, 58, 0.08);
+      transition: transform 0.25s ease;
+    }
+    .polaroid:nth-child(odd) { transform: rotate(-1.2deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.2deg); }
+    .polaroid:hover { transform: rotate(0deg) translateY(-4px); }
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      background: #ece3d8;
+    }
+    .caption {
+      margin: 12px 4px 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1rem;
+    }
+    .note {
+      margin-top: 52px;
+      background: var(--ink);
+      color: #f6efe6;
+      padding: 36px;
+      border-radius: 26px;
+    }
+    .note p { margin: 0; font-size: 1.08rem; max-width: 62ch; }
+    .note .sign { margin-top: 16px; color: #f3a69e; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">🦞 Mated for life • Trip Archive</span>
+
+    <header>
+      <h1>My favorite place in the world is <em>right next to you.</em></h1>
+      <p class="lead">
+        No matter the map, the tide, or the time zone—every good coordinate starts wherever you’re standing.
+      </p>
+    </header>
+
+    <div class="section-head">
+      <h2>Snapshots with My Lobster</h2>
+      <span>Swap the filenames to match your <code>photos/</code> folder</span>
+    </div>
+
+    <section class="gallery">
+      <figure class="polaroid">
+        <img src="photos/trip-1.jpg" alt="Trip memory 1" />
+        <figcaption class="caption">Where the trip really started.</figcaption>
+      </figure>
+      <figure class="polaroid">
+        <img src="photos/trip-2.jpg" alt="Trip memory 2" />
+        <figcaption class="caption">Still my favorite view.</figcaption>
+      </figure>
+      <figure class="polaroid">
+        <img src="photos/trip-3.jpg" alt="Trip memory 3" />
+        <figcaption class="caption">Same reef, same lobster.</figcaption>
+      </figure>
+    </section>
+
+    <section class="note">
+      <p>
+        Out of every ocean and every shoreline, I’d still choose walking beside you—claws locked, zero regrets.
+      </p>
+      <p class="sign">— Yours, always</p>
+    </section>
+  </div>
+</body>
+</html>
