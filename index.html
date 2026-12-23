@@ -40,9 +40,9 @@
     }
     .heart {
       position: absolute;
-      bottom: -40px;
-      color: rgba(217, 83, 79, 0.28);
-      font-size: var(--size, 20px);
+      bottom: -64px;
+      color: rgba(217, 83, 79, 0.32);
+      font-size: var(--size, 32px);
       left: var(--left, 50%);
       animation: floatHeart var(--dur, 14s) linear var(--delay, 0s) infinite;
     }
@@ -53,44 +53,44 @@
       }
       12% { opacity: 1; }
       50% {
-        transform: translateY(-52vh) translateX(var(--sway, 24px)) rotate(10deg) scale(1.05);
+        transform: translateY(-54vh) translateX(var(--sway, 32px)) rotate(10deg) scale(1.06);
       }
       88% { opacity: 0.9; }
       100% {
-        transform: translateY(-112vh) translateX(calc(var(--sway, 24px) * -0.6)) rotate(-6deg) scale(0.95);
+        transform: translateY(-116vh) translateX(calc(var(--sway, 32px) * -0.6)) rotate(-6deg) scale(0.95);
         opacity: 0;
       }
     }
 
-    /* Fixed Cat (left) & Dog (right) photo frames */
+    /* Fixed Cat (left) & Dog (right) photo frames — doubled size */
     .edge-pet {
       position: fixed;
       top: 50%;
       z-index: 5;
-      width: 118px;
+      width: 236px;
       background: var(--card);
-      padding: 7px 7px 10px;
-      border-radius: 16px;
+      padding: 10px 10px 14px;
+      border-radius: 22px;
       border: 1px solid var(--line);
-      box-shadow: 0 12px 28px rgba(23, 42, 58, 0.14);
+      box-shadow: 0 14px 34px rgba(23, 42, 58, 0.16);
       text-align: center;
       transition: transform 0.25s ease;
     }
     .edge-pet:hover {
-      transform: translateY(-50%) scale(1.05) rotate(0deg);
+      transform: translateY(-50%) scale(1.03) rotate(0deg);
     }
     .edge-pet img {
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      border-radius: 11px;
+      border-radius: 15px;
       display: block;
       background: #ece3d8;
     }
     .edge-pet .pet-label {
-      margin-top: 6px;
+      margin-top: 8px;
       font-family: "Fraunces", Georgia, serif;
-      font-size: 0.82rem;
+      font-size: 1rem;
       color: var(--ink);
       line-height: 1.2;
     }
@@ -104,17 +104,17 @@
     }
 
     /* Shrink and tuck them into the bottom corners on small/phone screens */
-    @media (max-width: 1180px) {
+    @media (max-width: 1420px) {
       .edge-pet {
         top: auto;
         bottom: 12px;
-        width: 78px;
-        padding: 5px 5px 6px;
-        border-radius: 12px;
+        width: 156px;
+        padding: 7px 7px 9px;
+        border-radius: 16px;
       }
       .edge-pet .pet-label {
-        font-size: 0.7rem;
-        margin-top: 3px;
+        font-size: 0.85rem;
+        margin-top: 4px;
       }
       .edge-cat {
         left: 10px;
@@ -125,7 +125,7 @@
         transform: rotate(2deg);
       }
       .edge-pet:hover {
-        transform: scale(1.05) rotate(0deg);
+        transform: scale(1.04) rotate(0deg);
       }
     }
 
@@ -134,7 +134,7 @@
       z-index: 1;
       max-width: 960px;
       margin: 0 auto;
-      padding: 48px 22px 110px;
+      padding: 48px 22px 190px;
     }
     .badge {
       display: inline-flex;
@@ -297,16 +297,23 @@
 </head>
 <body>
   <div class="heart-field" aria-hidden="true">
-    <span class="heart" style="--left: 4%; --size: 22px; --dur: 12s; --delay: -2s; --sway: 26px;">♥</span>
-    <span class="heart" style="--left: 11%; --size: 30px; --dur: 16s; --delay: -7s; --sway: -28px;">♡</span>
-    <span class="heart" style="--left: 19%; --size: 18px; --dur: 11s; --delay: -4s; --sway: 18px;">♥</span>
-    <span class="heart" style="--left: 28%; --size: 26px; --dur: 15s; --delay: -9s; --sway: -20px;">❤</span>
-    <span class="heart" style="--left: 39%; --size: 16px; --dur: 13s; --delay: -3s; --sway: 22px;">♥</span>
-    <span class="heart" style="--left: 52%; --size: 28px; --dur: 17s; --delay: -11s; --sway: -24px;">♡</span>
-    <span class="heart" style="--left: 64%; --size: 20px; --dur: 12.5s; --delay: -5s; --sway: 30px;">♥</span>
-    <span class="heart" style="--left: 74%; --size: 25px; --dur: 15.5s; --delay: -8s; --sway: -18px;">❤</span>
-    <span class="heart" style="--left: 84%; --size: 19px; --dur: 11.5s; --delay: -1s; --sway: 20px;">♥</span>
-    <span class="heart" style="--left: 93%; --size: 27px; --dur: 14.5s; --delay: -6s; --sway: -26px;">♡</span>
+    <span class="heart" style="--left: 2%; --size: 38px; --dur: 12s; --delay: -2s; --sway: 34px;">♥</span>
+    <span class="heart" style="--left: 7%; --size: 48px; --dur: 16s; --delay: -7s; --sway: -36px;">♡</span>
+    <span class="heart" style="--left: 13%; --size: 30px; --dur: 11s; --delay: -4s; --sway: 26px;">♥</span>
+    <span class="heart" style="--left: 19%; --size: 44px; --dur: 15s; --delay: -9s; --sway: -30px;">❤</span>
+    <span class="heart" style="--left: 25%; --size: 28px; --dur: 13s; --delay: -3s; --sway: 30px;">♥</span>
+    <span class="heart" style="--left: 31%; --size: 52px; --dur: 17s; --delay: -11s; --sway: -34px;">♡</span>
+    <span class="heart" style="--left: 37%; --size: 34px; --dur: 12.5s; --delay: -5s; --sway: 38px;">♥</span>
+    <span class="heart" style="--left: 43%; --size: 46px; --dur: 15.5s; --delay: -8s; --sway: -28px;">❤</span>
+    <span class="heart" style="--left: 49%; --size: 32px; --dur: 11.5s; --delay: -1s; --sway: 28px;">♥</span>
+    <span class="heart" style="--left: 55%; --size: 50px; --dur: 14.5s; --delay: -6s; --sway: -34px;">♡</span>
+    <span class="heart" style="--left: 61%; --size: 36px; --dur: 13.5s; --delay: -10s; --sway: 32px;">♥</span>
+    <span class="heart" style="--left: 67%; --size: 42px; --dur: 16.5s; --delay: -3.5s; --sway: -32px;">❤</span>
+    <span class="heart" style="--left: 73%; --size: 30px; --dur: 12s; --delay: -8.5s; --sway: 26px;">♡</span>
+    <span class="heart" style="--left: 79%; --size: 54px; --dur: 17.5s; --delay: -5.5s; --sway: -38px;">♥</span>
+    <span class="heart" style="--left: 85%; --size: 36px; --dur: 14s; --delay: -1.5s; --sway: 30px;">❤</span>
+    <span class="heart" style="--left: 91%; --size: 45px; --dur: 15s; --delay: -9.5s; --sway: -28px;">♡</span>
+    <span class="heart" style="--left: 96%; --size: 34px; --dur: 12.8s; --delay: -4.5s; --sway: 24px;">♥</span>
   </div>
 
   <!-- Fixed Cat Photo (LEFT) -->
@@ -331,13 +338,12 @@
       </svg>
       <h1>My favorite place in the world is <em>right next to you.</em></h1>
       <p class="lead">
-        No matter the map, the tide, or the time zone—every good coordinate starts wherever you’re standing.
+        No matter the map, the tide, or the time zone, every good coordinate starts wherever you’re standing.
       </p>
     </header>
 
     <div class="section-head">
       <h2>Snapshots with My Lobster</h2>
-      <span>Different place, same lobster</span>
     </div>
 
     <section class="gallery">
@@ -419,9 +425,7 @@
       requestAnimationFrame(() => heartSvg.classList.remove("replay"));
     });
 
-    // Replace with the ID after "v=" in your YouTube URL
     const VIDEO_ID = "q7mlB-adMBc";
-    const START_SECONDS = 20;
 
     let ytPlayer;
     let started = false;
@@ -433,7 +437,6 @@
         videoId: VIDEO_ID,
         playerVars: {
           autoplay: 1,
-          start: START_SECONDS,
           loop: 1,
           playlist: VIDEO_ID,
           controls: 0,
@@ -441,15 +444,7 @@
         },
         events: {
           onReady: (e) => {
-            e.target.seekTo(START_SECONDS, true);
             e.target.playVideo();
-          },
-          onStateChange: (e) => {
-            // When the video ends/loops, jump straight back to 0:20 instead of 0:00
-            if (e.data === YT.PlayerState.ENDED) {
-              e.target.seekTo(START_SECONDS, true);
-              e.target.playVideo();
-            }
           }
         }
       });
@@ -458,7 +453,6 @@
     function unlockAudio() {
       if (started || !ytPlayer || typeof ytPlayer.playVideo !== "function") return;
       ytPlayer.unMute();
-      ytPlayer.seekTo(START_SECONDS, true);
       ytPlayer.playVideo();
       started = true;
     }
