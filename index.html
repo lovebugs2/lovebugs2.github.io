@@ -407,7 +407,8 @@
   <div id="yt-wrap" style="position:fixed;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none;">
     <div id="yt-player"></div>
   </div>
-<script src="https://www.youtube.com/iframe_api"></script>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     // Tap the heart SVG to replay its stroke draw from scratch
     const heartSvg = document.getElementById("heartDraw");
@@ -419,24 +420,11 @@
     });
 
     // Replace with the ID after "v=" in your YouTube URL
-    const VIDEO_ID = "PUT_YOUTUBE_VIDEO_ID_HERE";
-    const START_DELAY_MS = 20000; // 20 seconds
+    const VIDEO_ID = "q7mlB-adMBc";
+    const START_SECONDS = 20;
 
     let ytPlayer;
-    let playerReady = false;
-    let timerElapsed = false;
     let started = false;
-
-    function tryStartVideo(unmuteFirst) {
-      if (started || !playerReady || !ytPlayer || typeof ytPlayer.playVideo !== "function") {
-        return;
-      }
-      if (unmuteFirst) {
-        ytPlayer.unMute();
-      }
-      ytPlayer.playVideo();
-      started = true;
-    }
 
     function onYouTubeIframeAPIReady() {
       ytPlayer = new YT.Player("yt-player", {
@@ -444,33 +432,35 @@
         width: "0",
         videoId: VIDEO_ID,
         playerVars: {
-          autoplay: 0,
+          autoplay: 1,
+          start: START_SECONDS,
           loop: 1,
           playlist: VIDEO_ID,
           controls: 0,
           playsinline: 1
         },
         events: {
-          onReady: () => {
-            playerReady = true;
-            if (timerElapsed) {
-              tryStartVideo(false);
+          onReady: (e) => {
+            e.target.seekTo(START_SECONDS, true);
+            e.target.playVideo();
+          },
+          onStateChange: (e) => {
+            // When the video ends/loops, jump straight back to 0:20 instead of 0:00
+            if (e.data === YT.PlayerState.ENDED) {
+              e.target.seekTo(START_SECONDS, true);
+              e.target.playVideo();
             }
           }
         }
       });
     }
 
-    // Start after 20 seconds (browsers may still block sound until a tap/click)
-    setTimeout(() => {
-      timerElapsed = true;
-      tryStartVideo(false);
-    }, START_DELAY_MS);
-
-    // Fallback: if they tap/click before or after 20s, unmute and play
     function unlockAudio() {
-      if (!timerElapsed) return;
-      tryStartVideo(true);
+      if (started || !ytPlayer || typeof ytPlayer.playVideo !== "function") return;
+      ytPlayer.unMute();
+      ytPlayer.seekTo(START_SECONDS, true);
+      ytPlayer.playVideo();
+      started = true;
     }
     window.addEventListener("pointerdown", unlockAudio, { once: true });
     window.addEventListener("keydown", unlockAudio, { once: true });
