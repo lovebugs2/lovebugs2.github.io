@@ -1,463 +1,131 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>My Favorite Place — For My Lobster</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --sand: #fbf5ee;
-      --card: #fffdf9;
-      --ink: #172a3a;
-      --muted: #586c7a;
-      --coral: #d9534f;
-      --coral-soft: #fdeae8;
-      --line: rgba(23, 42, 58, 0.12);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(217, 83, 79, 0.14), transparent 42%),
-        radial-gradient(circle at 88% 20%, rgba(23, 42, 58, 0.08), transparent 45%),
-        var(--sand);
-      color: var(--ink);
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+<!-- ===== Envelope intro: paste right after <body> ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  #intro {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 45%, #a82d4c, #4a1030 55%, #1c0718); color: #ffe9e4; overflow: hidden;
+    transition: opacity 1.2s ease, visibility 1.2s;
+  }
+  #intro.gone { opacity: 0; visibility: hidden; }
+  body:has(#intro:not(.gone)) { overflow: hidden; }
 
-    /* Floating hearts field around the page */
-    .heart-field {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .heart {
-      position: absolute;
-      bottom: -64px;
-      color: rgba(217, 83, 79, 0.32);
-      font-size: var(--size, 32px);
-      left: var(--left, 50%);
-      animation: floatHeart var(--dur, 14s) linear var(--delay, 0s) infinite;
-    }
-    @keyframes floatHeart {
-      0% {
-        transform: translateY(0) translateX(0) rotate(-8deg) scale(0.9);
-        opacity: 0;
-      }
-      12% { opacity: 1; }
-      50% {
-        transform: translateY(-54vh) translateX(var(--sway, 32px)) rotate(10deg) scale(1.06);
-      }
-      88% { opacity: 0.9; }
-      100% {
-        transform: translateY(-116vh) translateX(calc(var(--sway, 32px) * -0.6)) rotate(-6deg) scale(0.95);
-        opacity: 0;
-      }
-    }
+  .envelope {
+    --w: min(340px, 88vw);
+    position: relative; width: var(--w); height: 220px;
+    perspective: 900px; transition: transform 1s ease;
+  }
+  .env-back, .env-front, .env-flap, .env-letter { position: absolute; }
+  .env-back { inset: 0; background: #b8433f; border-radius: 8px; }
+  .env-front {
+    inset: 0; z-index: 3; background: #d9534f; border-radius: 0 0 8px 8px;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  }
+  .env-flap {
+    top: 0; left: 0; width: 100%; height: 128px; z-index: 4;
+    background: #e4706a; clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top; transition: transform .7s ease, z-index 0s .35s;
+  }
+  .env-letter {
+    left: 18px; right: 18px; top: 15px; height: 190px; z-index: 2;
+    background: #fffdf9; color: #172a3a; border-radius: 6px;
+    padding: 22px 16px; text-align: center;
+    font: italic 500 1.35rem/1.35 "Fraunces", Georgia, serif;
+    transition: transform 1s ease .7s;
+  }
+  .seal {
+    position: absolute; left: 50%; top: 120px; z-index: 5;
+    width: 76px; height: 76px; margin: -38px 0 0 -38px;
+    border: 4px double #f3a69e; border-radius: 50%;
+    background: #8f2725; font-size: 34px; color: #f6efe6; cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0,0,0,.35);
+    transition: transform .4s, opacity .4s;
+  }
+  .seal:hover { transform: scale(1.08); }
+  .envelope { filter: drop-shadow(0 0 38px rgba(255,140,150,.55)); }
+  .to { font: 3rem "Great Vibes", cursive; margin: 0 0 80px; }
+  .seal { animation: beat 1.4s ease-in-out infinite; }
+  @keyframes beat { 15% { scale: 1.14; } 30% { scale: 1; } 45% { scale: 1.09; } 60% { scale: 1; } }
 
-    /* Fixed Cat (left) & Dog (right) photo frames — doubled size */
-    .edge-pet {
-      position: fixed;
-      top: 50%;
-      z-index: 5;
-      width: 236px;
-      background: var(--card);
-      padding: 10px 10px 14px;
-      border-radius: 22px;
-      border: 1px solid var(--line);
-      box-shadow: 0 14px 34px rgba(23, 42, 58, 0.16);
-      text-align: center;
-      transition: transform 0.25s ease;
-    }
-    .edge-pet:hover {
-      transform: translateY(-50%) scale(1.03) rotate(0deg);
-    }
-    .edge-pet img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 15px;
-      display: block;
-      background: #ece3d8;
-    }
-    .edge-pet .pet-label {
-      margin-top: 8px;
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1rem;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-    .edge-cat {
-      left: 14px;
-      transform: translateY(-50%) rotate(-3deg);
-    }
-    .edge-dog {
-      right: 14px;
-      transform: translateY(-50%) rotate(3deg);
-    }
+  .reveal {
+    position: absolute; inset: 0; z-index: 10; padding: 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(circle, #c2385a, #5a1238 60%, #1c0718);
+    opacity: 0; visibility: hidden; transition: opacity 1s, visibility 1s;
+  }
+  #intro.bloom .reveal { opacity: 1; visibility: visible; }
+  .reveal p { margin: 0; text-shadow: 0 0 24px rgba(255,170,180,.8); }
+  .line { font: italic 500 clamp(1.8rem, 7vw, 3rem)/1.3 "Fraunces", Georgia, serif; max-width: 16ch; }
+  .name { font: clamp(4.2rem, 19vw, 9rem)/1.2 "Great Vibes", cursive; color: #ffd3c9; }
+  .reveal p, .enter { translate: 0 30px; opacity: 0; transition: opacity 1s, translate 1s; }
+  #intro.bloom .reveal p, #intro.bloom .enter { translate: 0; opacity: 1; }
+  #intro.bloom .name { transition-delay: 1.4s; }
+  #intro.bloom .enter { transition-delay: 2.8s; }
+  .enter {
+    margin-top: 32px; padding: 13px 30px; border: 0; border-radius: 99px; cursor: pointer;
+    background: #fff3ef; color: #172a3a; font: 600 1rem "Plus Jakarta Sans", sans-serif;
+  }
+  .burst {
+    position: absolute; left: 50%; top: 50%; z-index: 11; pointer-events: none;
+    animation: burst var(--t) cubic-bezier(.15,.7,.3,1) forwards;
+  }
+  @keyframes burst { to { translate: var(--x) var(--y); rotate: var(--r); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .burst { display: none; } .seal { animation: none; } }
 
-    /* Shrink and tuck them into the bottom corners on small/phone screens */
-    @media (max-width: 1420px) {
-      .edge-pet {
-        top: auto;
-        bottom: 12px;
-        width: 156px;
-        padding: 7px 7px 9px;
-        border-radius: 16px;
-      }
-      .edge-pet .pet-label {
-        font-size: 0.85rem;
-        margin-top: 4px;
-      }
-      .edge-cat {
-        left: 10px;
-        transform: rotate(-2deg);
-      }
-      .edge-dog {
-        right: 10px;
-        transform: rotate(2deg);
-      }
-      .edge-pet:hover {
-        transform: scale(1.04) rotate(0deg);
-      }
-    }
+  .intro-hint { margin-top: 36px; font-family: "Plus Jakarta Sans", sans-serif; }
 
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 48px 22px 190px;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--coral-soft);
-      color: var(--coral);
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(217, 83, 79, 0.22);
-    }
-    header {
-      margin-top: 22px;
-      padding: 44px 36px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      box-shadow: 0 20px 50px rgba(23, 42, 58, 0.07);
-      position: relative;
-      overflow: hidden;
-    }
+  #intro.open .envelope { transform: translateY(70px); }
+  #intro.open .env-flap { transform: rotateX(180deg); z-index: 1; }
+  #intro.open .env-letter { transform: translateY(-160px); }
+  #intro.open .seal { transform: scale(1.5); opacity: 0; pointer-events: none; }
+  #intro.open .intro-hint { visibility: hidden; }
+</style>
 
-    /* Animated heart-drawing stroke inside header */
-    .heart-draw {
-      position: absolute;
-      right: 26px;
-      top: 22px;
-      width: 120px;
-      height: 112px;
-      cursor: pointer;
-      opacity: 0.92;
-    }
-    .heart-draw .track {
-      fill: none;
-      stroke: rgba(217, 83, 79, 0.16);
-      stroke-width: 3.5;
-    }
-    .heart-draw .ink-stroke {
-      fill: rgba(217, 83, 79, 0);
-      stroke: var(--coral);
-      stroke-width: 4;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 520;
-      stroke-dashoffset: 520;
-      animation: drawHeart 4.2s ease-in-out infinite;
-    }
-    .heart-draw.replay .ink-stroke {
-      animation: none;
-      stroke-dashoffset: 520;
-    }
-    @keyframes drawHeart {
-      0% {
-        stroke-dashoffset: 520;
-        fill: rgba(217, 83, 79, 0);
-      }
-      62% {
-        stroke-dashoffset: 0;
-        fill: rgba(217, 83, 79, 0);
-      }
-      78% {
-        stroke-dashoffset: 0;
-        fill: rgba(217, 83, 79, 0.14);
-      }
-      94% {
-        stroke-dashoffset: 0;
-        fill: rgba(217, 83, 79, 0.14);
-      }
-      100% {
-        stroke-dashoffset: 520;
-        fill: rgba(217, 83, 79, 0);
-      }
-    }
-    @media (max-width: 640px) {
-      .heart-draw {
-        position: static;
-        display: block;
-        margin: 0 auto 10px;
-        width: 86px;
-        height: 80px;
-      }
-    }
-
-    h1 {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(2.1rem, 5vw, 3.6rem);
-      line-height: 1.08;
-      margin: 14px 0 16px;
-      letter-spacing: -0.02em;
-      max-width: 17ch;
-    }
-    h1 em {
-      color: var(--coral);
-      font-style: italic;
-    }
-    .lead {
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 58ch;
-      margin: 0;
-    }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 52px 0 20px;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .section-head h2 {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.75rem;
-      margin: 0;
-    }
-    .section-head span {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 22px;
-    }
-    .polaroid {
-      background: var(--card);
-      padding: 12px 12px 20px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      box-shadow: 0 12px 28px rgba(23, 42, 58, 0.08);
-      transition: transform 0.25s ease;
-    }
-    .polaroid:nth-child(odd) { transform: rotate(-1.2deg); }
-    .polaroid:nth-child(even) { transform: rotate(1.2deg); }
-    .polaroid:hover { transform: rotate(0deg) translateY(-4px); }
-    .polaroid img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 12px;
-      display: block;
-      background: #ece3d8;
-    }
-    .caption {
-      margin: 12px 4px 0;
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1rem;
-    }
-    .note {
-      margin-top: 52px;
-      background: var(--ink);
-      color: #f6efe6;
-      padding: 36px;
-      border-radius: 26px;
-    }
-    .note p { margin: 0; font-size: 1.08rem; max-width: 62ch; }
-    .note .sign { margin-top: 16px; color: #f3a69e; font-weight: 600; }
-  </style>
-</head>
-<body>
-  <div class="heart-field" aria-hidden="true">
-    <span class="heart" style="--left: 2%; --size: 38px; --dur: 12s; --delay: -2s; --sway: 34px;">♥</span>
-    <span class="heart" style="--left: 7%; --size: 48px; --dur: 16s; --delay: -7s; --sway: -36px;">♡</span>
-    <span class="heart" style="--left: 13%; --size: 30px; --dur: 11s; --delay: -4s; --sway: 26px;">♥</span>
-    <span class="heart" style="--left: 19%; --size: 44px; --dur: 15s; --delay: -9s; --sway: -30px;">❤</span>
-    <span class="heart" style="--left: 25%; --size: 28px; --dur: 13s; --delay: -3s; --sway: 30px;">♥</span>
-    <span class="heart" style="--left: 31%; --size: 52px; --dur: 17s; --delay: -11s; --sway: -34px;">♡</span>
-    <span class="heart" style="--left: 37%; --size: 34px; --dur: 12.5s; --delay: -5s; --sway: 38px;">♥</span>
-    <span class="heart" style="--left: 43%; --size: 46px; --dur: 15.5s; --delay: -8s; --sway: -28px;">❤</span>
-    <span class="heart" style="--left: 49%; --size: 32px; --dur: 11.5s; --delay: -1s; --sway: 28px;">♥</span>
-    <span class="heart" style="--left: 55%; --size: 50px; --dur: 14.5s; --delay: -6s; --sway: -34px;">♡</span>
-    <span class="heart" style="--left: 61%; --size: 36px; --dur: 13.5s; --delay: -10s; --sway: 32px;">♥</span>
-    <span class="heart" style="--left: 67%; --size: 42px; --dur: 16.5s; --delay: -3.5s; --sway: -32px;">❤</span>
-    <span class="heart" style="--left: 73%; --size: 30px; --dur: 12s; --delay: -8.5s; --sway: 26px;">♡</span>
-    <span class="heart" style="--left: 79%; --size: 54px; --dur: 17.5s; --delay: -5.5s; --sway: -38px;">♥</span>
-    <span class="heart" style="--left: 85%; --size: 36px; --dur: 14s; --delay: -1.5s; --sway: 30px;">❤</span>
-    <span class="heart" style="--left: 91%; --size: 45px; --dur: 15s; --delay: -9.5s; --sway: -28px;">♡</span>
-    <span class="heart" style="--left: 96%; --size: 34px; --dur: 12.8s; --delay: -4.5s; --sway: 24px;">♥</span>
+<div id="intro">
+  <p class="to">For my sweetheart</p>
+  <div class="envelope">
+    <div class="env-back"></div>
+    <div class="env-letter">I have something to tell you…</div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <button class="seal" type="button" aria-label="Open the envelope">🦞</button>
   </div>
-
-  <!-- Fixed Cat Photo (LEFT) -->
-  <div class="edge-pet edge-cat">
-    <img src="IMG-20261218-WA0012.jpg" alt="Gece hanım" />
-    <div class="pet-label">Gece hanım</div>
+  <p class="intro-hint">Tap the seal to open</p>
+  <div class="reveal" aria-live="polite">
+    <p class="line">I love you more than words can ever say,</p>
+    <p class="name">my lobster</p>
+    <button class="enter" type="button">Come to our favorite place</button>
   </div>
+</div>
 
-  <!-- Fixed Dog Photo (RIGHT) -->
-  <div class="edge-pet edge-dog">
-    <img src="Screenshot_20261223_003627_Gallery.jpg" alt="Şans nine" />
-    <div class="pet-label">Şans nine</div>
-  </div>
+<script>
+  (function () {
+    const intro = document.getElementById("intro");
+    const seal = intro.querySelector(".seal");
+    seal.addEventListener("click", () => {
+      intro.classList.add("open");
+      if (typeof unlockAudio === "function") unlockAudio(); // starts your song
+      setTimeout(() => { intro.classList.add("bloom"); hearts(); }, 3200);
+    }, { once: true });
+    function hearts() {
+      const kinds = ["♥"];
+      for (let i = 0; i < 24; i++) {
+        const h = document.createElement("span");
+        h.className = "burst";
+        h.textContent = kinds[i % kinds.length];
+        const angle = Math.random() * 2 * Math.PI, far = 25 + Math.random() * 45;
+        h.style.cssText = `--x:${Math.cos(angle) * far}vmax; --y:${Math.sin(angle) * far}vmax;
+          --r:${Math.random() * 360 - 180}deg; --t:${2 + Math.random() * 2}s;
+          color:#ff9aa8; font-size:${16 + Math.random() * 26}px`;
+        intro.appendChild(h);
+        setTimeout(() => h.remove(), 4200);
+      }
+    }
 
-  <div class="wrap">
-    <span class="badge">🦞 Mated for life • Different Place, Same Lobster</span>
-
-    <header>
-      <svg class="heart-draw" id="heartDraw" viewBox="0 0 120 112" aria-label="Tap to replay heart animation" title="Tap to replay">
-        <path class="track" d="M60 100 C60 100 12 66 12 34 C12 18 25 8 40 8 C50 8 56 14 60 22 C64 14 70 8 80 8 C95 8 108 18 108 34 C108 66 60 100 60 100 Z" />
-        <path class="ink-stroke" pathLength="520" d="M60 100 C60 100 12 66 12 34 C12 18 25 8 40 8 C50 8 56 14 60 22 C64 14 70 8 80 8 C95 8 108 18 108 34 C108 66 60 100 60 100 Z" />
-      </svg>
-      <h1>My favorite place in the world is <em>right next to you.</em></h1>
-      <p class="lead">
-        No matter the map, the tide, or the time zone, every good coordinate starts wherever you’re standing.
-      </p>
-    </header>
-
-    <div class="section-head">
-      <h2>Snapshots with My Lobster</h2>
-    </div>
-
-    <section class="gallery">
-      <figure class="polaroid">
-        <img src="IMG-20240604-WA0010.jpg" alt="Trip memory 1" />
-        <figcaption class="caption">Canlarım </figcaption>
-      </figure>
-      <figure class="polaroid">
-        <img src="IMG-20241007-WA0020.jpg" alt="Trip memory 2" />
-        <figcaption class="caption">Bebişimle sargada sargada familiadayız </figcaption>
-      </figure>
-      <figure class="polaroid">
-        <img src="IMG-20250101-WA0051.jpg" alt="Trip memory 3" />
-        <figcaption class="caption">öpücüük </figcaption>
-      </figure>
-      <figure class="polaroid">
-        <img src="IMG-20250701-WA0012.jpg" alt="Trip memory 4" />
-        <figcaption class="caption">Different place, same lobster </figcaption>
-      </figure>
-      <figure class="polaroid">
-        <img src="IMG-20250701-WA0013.jpg" alt="Trip memory 5" />
-        <figcaption class="caption">Different place, same lobster </figcaption>
-      </figure>
-      <figure class="polaroid">
-        <img src="IMG-20250921-WA0000.jpg" alt="Trip memory 6" />
-        <figcaption class="caption">bebişimiz </figcaption>
-      </figure>
-      <figure class="polaroid">
-        <img src="IMG-20251230-WA0005.jpg" alt="Trip memory 7" />
-        <figcaption class="caption">Different place, same lobster </figcaption>
-      </figure>
-      <figure class="polaroid">
-        <img src="IMG-20260126-WA0006.jpg" alt="Trip memory 8" />
-        <figcaption class="caption">Different place, same lobster </figcaption>
-      </figure>
-      <figure class="polaroid">
-        <img src="IMG-20260815-WA0024.jpg" alt="Trip memory 9" />
-        <figcaption class="caption">Different place, same lobster </figcaption>
-      </figure>
-      <figure class="polaroid">
-        <img src="IMG-20260815-WA0041.jpg" alt="Trip memory 10" />
-        <figcaption class="caption">Different place, same lobster </figcaption>
-      </figure>
-      <figure class="polaroid">
-        <img src="IMG-20260815-WA0043.jpg" alt="Trip memory 11" />
-        <figcaption class="caption">Different place, same lobster </figcaption>
-      </figure>
-      <figure class="polaroid">
-        <img src="IMG-20260815-WA0045.jpg" alt="Trip memory 12" />
-        <figcaption class="caption">en secdiklerim, bebişim ve kruvasan </figcaption>
-      </figure>
-      <figure class="polaroid">
-        <img src="IMG-20261216-WA0002.jpg" alt="Trip memory 13" />
-        <figcaption class="caption">Different place, same lobster </figcaption>
-      </figure>
-    </section>
-
-    <section class="note">
-      <p>
-        Out of every city to every shoreline, I’d still choose walking beside you—claws locked, zero regrets.
-      </p>
-      <p class="sign">— Yours, always</p>
-    </section>
-  </div>
-
-  <!-- Hidden YouTube player (no visible button) -->
-  <div id="yt-wrap" style="position:fixed;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none;">
-    <div id="yt-player"></div>
-  </div>
-
-  <script src="https://www.youtube.com/iframe_api"></script>
-  <script>
-    // Tap the heart SVG to replay its stroke draw from scratch
-    const heartSvg = document.getElementById("heartDraw");
-    heartSvg.addEventListener("click", () => {
-      heartSvg.classList.remove("replay");
-      void heartSvg.offsetWidth;
-      heartSvg.classList.add("replay");
-      requestAnimationFrame(() => heartSvg.classList.remove("replay"));
+    intro.querySelector(".enter").addEventListener("click", () => {
+      if (typeof unlockAudio === "function") unlockAudio();
+      intro.classList.add("gone");
     });
-
-    const VIDEO_ID = "q7mlB-adMBc";
-
-    let ytPlayer;
-    let started = false;
-
-    function onYouTubeIframeAPIReady() {
-      ytPlayer = new YT.Player("yt-player", {
-        height: "0",
-        width: "0",
-        videoId: VIDEO_ID,
-        playerVars: {
-          autoplay: 1,
-          loop: 1,
-          playlist: VIDEO_ID,
-          controls: 0,
-          playsinline: 1
-        },
-        events: {
-          onReady: (e) => {
-            e.target.playVideo();
-          }
-        }
-      });
-    }
-
-    function unlockAudio() {
-      if (started || !ytPlayer || typeof ytPlayer.playVideo !== "function") return;
-      ytPlayer.unMute();
-      ytPlayer.playVideo();
-      started = true;
-    }
-    window.addEventListener("pointerdown", unlockAudio, { once: true });
-    window.addEventListener("keydown", unlockAudio, { once: true });
-  </script>
-</body>
-</html>
+  })();
+</script>
+<!-- ===== End of envelope intro ===== -->
